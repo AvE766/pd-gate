@@ -1,0 +1,9 @@
+en_common.txt.gz: 20 000 most frequent English words (letters only, two or more characters),
+derived from wordfreq by Robyn Speer, https://github.com/rspeer/wordfreq
+
+The data is redistributed under the Creative Commons Attribution-ShareAlike 4.0 license:
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes: filtered to ASCII words, truncated to 20 000 entries, frequencies removed.
+
+wordfreq includes data extracted from Google Books Ngrams (http://books.google.com/ngrams)
+and other sources listed in its README.

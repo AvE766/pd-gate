@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+models/
+vault/
+clean/
+out/
+local.json
+bench/data/
+*.tmp
+*.part

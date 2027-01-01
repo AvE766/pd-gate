@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD Gate: насколько точно прячет данные</title>
+<meta name="description" content="Замер на 1100 незнакомых документах: спрятано 96% личных данных.">
+<style>
+:root { color-scheme: light dark; --bg:#fff; --line:#d9dadd; --text:#111214; --mute:#5b5e64; }
+@media (prefers-color-scheme:dark) { :root { --bg:#0f0f11; --line:#2d2e33; --text:#ececee; --mute:#9d9fa4; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",-apple-system,Helvetica,Arial,sans-serif; }
+main { max-width:880px; margin:0 auto; padding:56px 24px 96px }
+a { color:var(--text) }
+h1 { font-size:clamp(28px,4vw,38px); font-weight:600; line-height:1.2; letter-spacing:-.015em; margin:0 0 16px; text-wrap:balance }
+h2 { font-size:20px; font-weight:600; line-height:1.3; margin:56px 0 12px; padding-top:14px; border-top:1px solid var(--text) }
+p { margin:0 0 14px; max-width:68ch }
+.mute { color:var(--mute) }
+.top { display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--text); border-bottom:1px solid var(--line); margin:36px 0 0 }
+.top div { padding:18px 20px 18px 0 }
+.top div+div { border-left:1px solid var(--line); padding-left:20px }
+.top b { display:block; font-size:32px; font-weight:600; white-space:nowrap; line-height:1.1; font-variant-numeric:tabular-nums }
+.top span { color:var(--mute); font-size:14px; display:block; margin-top:8px; line-height:1.45 }
+.wrap { overflow-x:auto; margin-top:16px }
+table { border-collapse:collapse; width:100%; font-size:15px }
+th,td { text-align:left; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); font-weight:400 }
+thead th { color:var(--mute); font-size:13px; vertical-align:bottom; border-bottom-color:var(--text) }
+.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:12px }
+td.n:last-child,th.n:last-child { padding-right:0 }
+.big { font-weight:600 }
+.bar { width:26% }
+.bar i { display:block; height:6px; min-width:0; background:var(--text) }
+ul { padding-left:18px }
+li { margin-bottom:6px; max-width:68ch; list-style:square }
+@media (max-width:640px) { .top { grid-template-columns:1fr } .top div+div { border-left:0; border-top:1px solid var(--line); padding-left:0 } .bar,.all { display:none } main { padding-top:36px } }
+</style>
+</head>
+<body>
+<main>
+<h1>Прячет 96% личных данных в документах, которых раньше не видел</h1>
+<p class="mute">Замер на контрольных документах, написанных специально для проверки и незнакомых программе.</p>
+<section class="top" aria-label="Главные цифры">
+<div><b>1 100</b><span>контрольных документов: переписки, звонки, письма, таблицы, договоры, сканы</span></div>
+<div><b>12 615</b><span>мест с личными данными, из них спрятано 12 109</span></div>
+<div><b>94–97,4%</b><span>от самого трудного набора (много документов с иностранцами и из ОАЭ) до самого лёгкого</span></div>
+</section>
+
+<h2>Смотреть результат всё равно нужно</h2>
+<p>Без единого пропуска прошли 696 из 963 документов с личными данными (без учёта PDF). В каждом четвёртом что-то осталось видно. Поэтому между программой и ИИ стоит человек: он открывает страницу проверки и отмечает пропущенное.</p>
+
+<h2>По регионам</h2>
+<p>На документах из ОАЭ, Турции и СНГ программа слабее. Это отдельный набор: 330 контрольных документов из двенадцати стран, 3 579 мест, спрятано 91,4%. В общую цифру наверху он не входит. В таблице всё, кроме PDF.</p>
+<div class="wrap"><table><thead><tr><th scope="col">Регион</th><th scope="col" class="bar">Доля пропусков</th><th scope="col" class="n">Пропущено</th><th scope="col" class="n all">Всего мест</th><th scope="col" class="n">Поймано</th></tr></thead><tbody>
+<tr><th scope="row">Три общих набора, в основном Россия</th><td class="bar"><i style="width:43.7%"></i></td><td class="n">476</td><td class="n all">11 415</td><td class="n big">95,8%</td></tr>
+<tr><th scope="row">ОАЭ</th><td class="bar"><i style="width:100.0%"></i></td><td class="n">113</td><td class="n all">1 185</td><td class="n big">90,5%</td></tr>
+<tr><th scope="row">Турция, Армения, Грузия, Азербайджан</th><td class="bar"><i style="width:88.3%"></i></td><td class="n">79</td><td class="n all">938</td><td class="n big">91,6%</td></tr>
+<tr><th scope="row">Средняя Азия, Беларусь, Молдова</th><td class="bar"><i style="width:88.0%"></i></td><td class="n">92</td><td class="n all">1 096</td><td class="n big">91,6%</td></tr>
+</tbody></table></div>
+
+<h2>По видам документов</h2>
+<p>Сколько поймано в трёх общих наборах и в наборе из ОАЭ, Турции и СНГ.</p>
+<div class="wrap"><table><thead><tr><th scope="col">Вид</th><th scope="col" class="n all">Мест</th><th scope="col" class="n">Общие<br>наборы</th><th scope="col" class="n all">Мест</th><th scope="col" class="n">ОАЭ, Турция,<br>СНГ</th></tr></thead><tbody>
+<tr><th scope="row">Договоры и документы Word</th><td class="n all">1 033</td><td class="n big">98,5%</td><td class="n all">280</td><td class="n big">89,3%</td></tr>
+<tr><th scope="row">Сканы</th><td class="n all">370</td><td class="n big">98,1%</td><td class="n all">85</td><td class="n big">95,3%</td></tr>
+<tr><th scope="row">PDF с текстом</th><td class="n all">830</td><td class="n big">97,2%</td><td class="n all">275</td><td class="n big">92,4%</td></tr>
+<tr><th scope="row">Письма</th><td class="n all">1 293</td><td class="n big">96,6%</td><td class="n all">443</td><td class="n big">91,4%</td></tr>
+<tr><th scope="row">Переписки</th><td class="n all">4 957</td><td class="n big">96%</td><td class="n all">1 242</td><td class="n big">93,9%</td></tr>
+<tr><th scope="row">Таблицы Excel и CSV</th><td class="n all">2 565</td><td class="n big">95,7%</td><td class="n all">824</td><td class="n big">93,2%</td></tr>
+<tr><th scope="row">Заметки</th><td class="n all">396</td><td class="n big">95,2%</td><td class="n all">133</td><td class="n big">90,2%</td></tr>
+<tr><th scope="row">Расшифровки звонков</th><td class="n all">1 171</td><td class="n big">92,2%</td><td class="n all">297</td><td class="n big">76,1%</td></tr>
+</tbody></table></div>
+
+<h2>По типам данных</h2>
+<div class="wrap"><table><thead><tr><th scope="col">Тип</th><th scope="col" class="n all">Мест</th><th scope="col" class="n">Общие<br>наборы</th><th scope="col" class="n all">Мест</th><th scope="col" class="n">ОАЭ, Турция,<br>СНГ</th></tr></thead><tbody>
+<tr><th scope="row">Имена и фамилии</th><td class="n all">8 499</td><td class="n big">96,7%</td><td class="n all">2 157</td><td class="n big">95%</td></tr>
+<tr><th scope="row">Телефоны</th><td class="n all">1 231</td><td class="n big">98,8%</td><td class="n all">406</td><td class="n big">92,6%</td></tr>
+<tr><th scope="row">Адреса</th><td class="n all">643</td><td class="n big">87,6%</td><td class="n all">219</td><td class="n big">63,9%</td></tr>
+<tr><th scope="row">Паспорта и права</th><td class="n all">401</td><td class="n big">94,8%</td><td class="n all">217</td><td class="n big">87,1%</td></tr>
+<tr><th scope="row">Почта</th><td class="n all">381</td><td class="n big">98,4%</td><td class="n all">105</td><td class="n big">96,2%</td></tr>
+<tr><th scope="row">Даты рождения</th><td class="n all">264</td><td class="n big">87,9%</td><td class="n all">88</td><td class="n big">92%</td></tr>
+<tr><th scope="row">ИНН</th><td class="n all">178</td><td class="n big">100%</td><td class="n all">52</td><td class="n big">86,5%</td></tr>
+<tr><th scope="row">Компании (в PDF)</th><td class="n all">168</td><td class="n big">88,7%</td><td class="n all">48</td><td class="n big">87,5%</td></tr>
+<tr><th scope="row">Госномера</th><td class="n all">150</td><td class="n big">88,7%</td><td class="n all">79</td><td class="n big">81%</td></tr>
+<tr><th scope="row">Аккаунты и сайты</th><td class="n all">130</td><td class="n big">93,8%</td><td class="n all">41</td><td class="n big">100%</td></tr>
+<tr><th scope="row">Счета</th><td class="n all">130</td><td class="n big">93,1%</td><td class="n all">59</td><td class="n big">91,5%</td></tr>
+<tr><th scope="row">Карты</th><td class="n all">115</td><td class="n big">98,3%</td><td class="n all">31</td><td class="n big">93,5%</td></tr>
+<tr><th scope="row">СНИЛС</th><td class="n all">74</td><td class="n big">100%</td><td class="n all">2</td><td class="n big">2 из 2</td></tr>
+<tr><th scope="row">Лицензии и регномера (в PDF)</th><td class="n all">74</td><td class="n big">98,6%</td><td class="n all">26</td><td class="n big">76,9%</td></tr>
+<tr><th scope="row">Полисы</th><td class="n all">69</td><td class="n big">73,9%</td><td class="n all">27</td><td class="n big">51,9%</td></tr>
+<tr><th scope="row">ОГРН</th><td class="n all">56</td><td class="n big">100%</td><td class="n all">1</td><td class="n big">1 из 1</td></tr>
+<tr><th scope="row">VIN</th><td class="n all">52</td><td class="n big">98,1%</td><td class="n all">21</td><td class="n big">100%</td></tr>
+</tbody></table></div>
+
+<h2>Что чаще всего ускользает</h2>
+<ul>
+<li>Имя или фамилия, совпавшие с обычным словом и написанные строчными: «позвони жуку», «белоус да».</li>
+<li>Прозвища и редкие имена без фамилии.</li>
+<li>Адрес без слов «улица» и «дом», особенно продиктованный голосом.</li>
+<li>Дата рождения, рядом с которой не сказано, что это дата рождения.</li>
+</ul>
+
+<h2>Как считали</h2>
+<ul>
+<li>Общая цифра получена на 1 100 документах. Ещё 330 составляют отдельный набор из ОАЭ, Турции и СНГ.</li>
+<li>Каждое место с личными данными в документах размечено заранее.</li>
+<li>Место засчитано, если от него не осталось видно ничего значимого. Адрес без номера квартиры, но с открытой улицей считается пропуском.</li>
+<li>Возврат данных проверили на 1010 файлах: после обратной подстановки все совпали с исходными.</li>
+</ul>
+
+<h2>Чего замер не показывает</h2>
+<p>Настоящих документов в нём нет, на них доля пропусков может отличаться. «Сканы» сделаны программой, рукописного текста нет. Перед работой с важными данными проверьте программу на нескольких своих файлах.</p>
+</main>
+</body>
+</html>

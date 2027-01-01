@@ -1,0 +1,6 @@
+latin_names.txt.gz: given names and common surnames in Latin script.
+
+Sources, both CC0 1.0 Universal (public domain dedication):
+- https://github.com/sigpwned/popular-names-by-country-dataset
+- Wikidata, https://www.wikidata.org (items of the classes given name, labels in English)
+Changes: diacritics removed, names split by hyphen, large cities and countries removed. Built by tools/build_latin_names.py.
